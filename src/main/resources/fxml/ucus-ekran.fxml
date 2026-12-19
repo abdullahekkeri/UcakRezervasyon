@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import com.example.ucakrezervasyon.UstMenu?>
+<?import com.example.ucakrezervasyon.AdimCubugu?>
+
+<!--
+    Uçuş Sonuçları ekranı.
+    Tablo hücrelerinin görünümü ve fare efektleri UcusController.initialize() içinde verilir.
+-->
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ucakrezervasyon.UcusController" style="-fx-font-family: 'Segoe UI', Arial, sans-serif; -fx-background-color: #F4F7FB;">
+
+    <top>
+        <VBox>
+            <UstMenu aktif="ara"/>
+            <VBox spacing="20" style="-fx-padding: 22 40 26 40; -fx-background-color: linear-gradient(to right, #101D35, #1C4E80 60%, #19B8C7);">
+                <AdimCubugu aktif="1"/>
+                <VBox spacing="4">
+                    <Label fx:id="lblRota" text="Uygun Uçuşlar" style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                    <Label fx:id="lblOzet" text="Listelenen seferlerden birini seçin, ardından koltuğunuzu belirleyin." style="-fx-font-size: 15px; -fx-text-fill: #CFE8F3;"/>
+                </VBox>
+            </VBox>
+        </VBox>
+    </top>
+
+    <center>
+        <VBox style="-fx-padding: 24 40 20 40;">
+            <VBox VBox.vgrow="ALWAYS" style="-fx-background-color: white; -fx-background-radius: 14; -fx-padding: 6 6 6 6; -fx-effect: dropshadow(three-pass-box, rgba(16,29,53,0.08), 16, 0, 0, 5);">
+                <TableView fx:id="tableUcuslar" VBox.vgrow="ALWAYS" fixedCellSize="66">
+                    <placeholder>
+                        <Label text="Gösterilecek uçuş yok" style="-fx-text-fill: #68758A; -fx-font-size: 15px;"/>
+                    </placeholder>
+                    <columns>
+                        <TableColumn fx:id="colUcus" text="UÇUŞ"/>
+                        <TableColumn fx:id="colRota" text="GÜZERGAH"/>
+                        <TableColumn fx:id="colTarih" text="TARİH"/>
+                        <TableColumn fx:id="colSaat" text="KALKIŞ"/>
+                        <TableColumn fx:id="colKoltuk" text="BOŞ KOLTUK"/>
+                        <TableColumn fx:id="colEkonomi" text="EKONOMİ"/>
+                        <TableColumn fx:id="colBusiness" text="BUSINESS"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox spacing="14" alignment="CENTER_LEFT" style="-fx-background-color: white; -fx-padding: 16 40 16 40; -fx-border-color: #E2E8F0 transparent transparent transparent;">
+            <VBox spacing="2" HBox.hgrow="ALWAYS">
+                <Label text="SEÇİLEN UÇUŞ" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #94A3B8;"/>
+                <Label fx:id="lblSecim" text="Henüz bir uçuş seçmediniz" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #101D35;"/>
+            </VBox>
+            <Button fx:id="btnYeniArama" text="← Yeni Arama" onAction="#geriDon" prefHeight="46"/>
+            <Button fx:id="btnIlerle" text="Koltuk Seçimine İlerle →" onAction="#koltukSecimineGit" prefHeight="46"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

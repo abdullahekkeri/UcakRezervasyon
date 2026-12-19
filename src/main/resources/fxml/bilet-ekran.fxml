@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import com.example.ucakrezervasyon.UstMenu?>
+<?import com.example.ucakrezervasyon.AdimCubugu?>
+
+<!--
+    Bilet (Biniş Kartı) ekranı: solda ana bölüm, kesik çizginin sağında koçan (yolcu kopyası).
+    Barkod sadece süs amaçlıdır ve BiletController içinde PNR'den çizilir.
+-->
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ucakrezervasyon.BiletController" style="-fx-font-family: 'Segoe UI', Arial, sans-serif; -fx-background-color: #F4F7FB;">
+    <top>
+        <VBox>
+            <UstMenu aktif="ara"/>
+            <VBox spacing="18" style="-fx-padding: 16 40 22 40; -fx-background-color: linear-gradient(to right, #101D35, #1C4E80 60%, #19B8C7);">
+                <AdimCubugu aktif="5"/>
+                <HBox spacing="14" alignment="CENTER_LEFT">
+                    <StackPane minWidth="44" minHeight="44" maxWidth="44" maxHeight="44" style="-fx-background-color: #248A60; -fx-background-radius: 22;">
+                        <SVGPath content="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" style="-fx-fill: white;"/>
+                    </StackPane>
+                    <VBox spacing="2">
+                        <Label text="Biletiniz hazır! İyi uçuşlar dileriz." style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                        <Label fx:id="lblRota" text="-" style="-fx-font-size: 14px; -fx-text-fill: #CFE8F3;"/>
+                    </VBox>
+                </HBox>
+            </VBox>
+        </VBox>
+    </top>
+
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" style="-fx-background: #F4F7FB; -fx-background-color: #F4F7FB; -fx-padding: 0; -fx-background-insets: 0;">
+            <VBox spacing="22" alignment="TOP_CENTER" style="-fx-padding: 26 32 26 32;">
+
+                <!-- BİNİŞ KARTI -->
+                <HBox maxWidth="880" style="-fx-effect: dropshadow(three-pass-box, rgba(16,29,53,0.16), 26, 0, 0, 8);">
+
+                    <!-- Ana bölüm -->
+                    <VBox HBox.hgrow="ALWAYS" style="-fx-background-color: white; -fx-background-radius: 18 0 0 18;">
+                        <HBox alignment="CENTER_LEFT" spacing="10" minHeight="48" prefHeight="48" style="-fx-background-color: #101D35; -fx-background-radius: 18 0 0 0; -fx-padding: 0 26 0 26;">
+                            <Group>
+                                <SVGPath content="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" rotate="45" scaleX="0.8" scaleY="0.8" style="-fx-fill: #19B8C7;"/>
+                            </Group>
+                            <Label text="SKYWAY  ·  BİNİŞ KARTI" style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #19B8C7;"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="lblBiletNo" text="-" style="-fx-font-size: 12px; -fx-text-fill: #CBD5E1;"/>
+                        </HBox>
+
+                        <VBox spacing="22" style="-fx-padding: 22 26 24 26;">
+                            <!-- Güzergah -->
+                            <HBox spacing="16" alignment="CENTER">
+                                <VBox spacing="2">
+                                    <Label text="KALKIŞ" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #94A3B8;"/>
+                                    <Label fx:id="lblKalkis" text="-" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #101D35;"/>
+                                    <Label fx:id="lblKalkisAd" text="" wrapText="true" maxWidth="190" style="-fx-font-size: 12px; -fx-text-fill: #68758A;"/>
+                                </VBox>
+                                <HBox HBox.hgrow="ALWAYS" alignment="CENTER" spacing="8">
+                                    <Region HBox.hgrow="ALWAYS" minHeight="2" maxHeight="2" style="-fx-background-color: #CBD5E1;"/>
+                                    <Group>
+                                        <SVGPath content="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" rotate="90" scaleX="1.1" scaleY="1.1" style="-fx-fill: #19B8C7;"/>
+                                    </Group>
+                                    <Region HBox.hgrow="ALWAYS" minHeight="2" maxHeight="2" style="-fx-background-color: #CBD5E1;"/>
+                                </HBox>
+                                <VBox spacing="2" alignment="TOP_RIGHT">
+                                    <Label text="VARIŞ" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #94A3B8;"/>
+                                    <Label fx:id="lblVaris" text="-" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #101D35;"/>
+                                    <Label fx:id="lblVarisAd" text="" wrapText="true" maxWidth="190" textAlignment="RIGHT" style="-fx-font-size: 12px; -fx-text-fill: #68758A;"/>
+                                </VBox>
+                            </HBox>
+
+                            <!-- Bilgiler -->
+                            <GridPane hgap="20" vgap="18">
+                                <columnConstraints>
+                                    <ColumnConstraints percentWidth="40"/>
+                                    <ColumnConstraints percentWidth="30"/>
+                                    <ColumnConstraints percentWidth="30"/>
+                                </columnConstraints>
+                                <VBox spacing="3" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                    <Label text="YOLCU" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #94A3B8;"/>
+                                    <Label fx:id="lblYolcuAd" text="-" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #101D35;"/>
+                                    <Label fx:id="lblKimlik" text="" style="-fx-font-size: 12px; -fx-text-fill: #68758A;"/>
+                                </VBox>
+                                <VBox spacing="3" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                    <Label text="UÇUŞ" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #94A3B8;"/>
+                                    <Label fx:id="lblUcusNo" text="-" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #101D35;"/>
+                                </VBox>
+                                <VBox spacing="3" GridPane.columnIndex="2" GridPane.rowIndex="0">
+                                    <Label text="SINIF" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #94A3B8;"/>
+                                    <Label fx:id="lblSinif" text="-" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #101D35;"/>
+                                </VBox>
+                                <VBox spacing="3" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                    <Label text="TARİH" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #94A3B8;"/>
+                                    <Label fx:id="lblTarih" text="-" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #101D35;"/>
+                                </VBox>
+                                <VBox spacing="3" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                    <Label text="KALKIŞ SAATİ" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #94A3B8;"/>
+                                    <Label fx:id="lblSaat" text="-" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #101D35;"/>
+                                </VBox>
+                                <VBox spacing="3" GridPane.columnIndex="2" GridPane.rowIndex="1">
+                                    <Label text="BAGAJ" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #94A3B8;"/>
+                                    <Label fx:id="lblBagaj" text="-" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #101D35;"/>
+                                </VBox>
+                            </GridPane>
+                        </VBox>
+                    </VBox>
+
+                    <!-- Kesik çizgi ve yarım daire çentikler -->
+                    <StackPane minWidth="26" maxWidth="26">
+                        <VBox>
+                            <Region minHeight="48" prefHeight="48" style="-fx-background-color: #101D35;"/>
+                            <Region VBox.vgrow="ALWAYS" style="-fx-background-color: white;"/>
+                        </VBox>
+                        <Region maxWidth="2" style="-fx-border-color: transparent transparent transparent #CBD5E1; -fx-border-width: 0 0 0 2; -fx-border-style: segments(7, 6);">
+                            <StackPane.margin><Insets top="60" bottom="14"/></StackPane.margin>
+                        </Region>
+                        <Circle radius="13" StackPane.alignment="TOP_CENTER" translateY="-13" style="-fx-fill: #F4F7FB;"/>
+                        <Circle radius="13" StackPane.alignment="BOTTOM_CENTER" translateY="13" style="-fx-fill: #F4F7FB;"/>
+                    </StackPane>
+
+                    <!-- Koçan (yolcu kopyası) -->
+                    <VBox minWidth="230" prefWidth="230" maxWidth="230" style="-fx-background-color: white; -fx-background-radius: 0 18 18 0;">
+                        <HBox alignment="CENTER_LEFT" minHeight="48" prefHeight="48" style="-fx-background-color: #101D35; -fx-background-radius: 0 18 0 0; -fx-padding: 0 22 0 18;">
+                            <Label text="YOLCU KOPYASI" style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #CBD5E1;"/>
+                        </HBox>
+                        <VBox spacing="14" style="-fx-padding: 18 22 22 18;">
+                            <HBox spacing="18">
+                                <VBox spacing="1">
+                                    <Label text="KOLTUK" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #94A3B8;"/>
+                                    <Label fx:id="lblKoltuk" text="-" style="-fx-font-size: 34px; -fx-font-weight: bold; -fx-text-fill: #19B8C7;"/>
+                                </VBox>
+                                <VBox spacing="1">
+                                    <Label text="PNR" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #94A3B8;"/>
+                                    <Label fx:id="lblPnr" text="-" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #101D35; -fx-padding: 10 0 0 0;"/>
+                                </VBox>
+                            </HBox>
+                            <HBox fx:id="kutuBarkod" minHeight="44" prefHeight="44" maxHeight="44" alignment="CENTER_LEFT"/>
+                            <VBox spacing="1">
+                                <Label text="ÖDENEN TUTAR" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #94A3B8;"/>
+                                <Label fx:id="lblTutar" text="-" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #248A60;"/>
+                            </VBox>
+                        </VBox>
+                    </VBox>
+                </HBox>
+
+                <!-- İşlemler -->
+                <HBox spacing="14" alignment="CENTER">
+                    <Button fx:id="btnYeniBilet" text="Yeni Bilet Al" prefHeight="46" minWidth="170" onAction="#anaSayfayaDon"/>
+                    <Button fx:id="btnRezervasyonlar" text="Rezervasyonlarımı Görüntüle" prefHeight="46" minWidth="240" onAction="#rezervasyonlaraGit"/>
+                </HBox>
+                <Label text="Biletinizi istediğiniz zaman Rezervasyonlarım sayfasından görüntüleyebilir veya iptal edebilirsiniz." wrapText="true" style="-fx-font-size: 12px; -fx-text-fill: #68758A;"/>
+            </VBox>
+        </ScrollPane>
+    </center>
+</BorderPane>

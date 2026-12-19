@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.SVGPath?>
+
+<!--
+    Ana Sayfa / Uçuş Arama ekranı.
+    Sabit düzen ve stiller burada; fare/odak efektleri ve dinamik içerik (popüler rotalar,
+    kullanıcı bilgisi) AnaEkranController.initialize() içinde Tema sınıfı ile verilir.
+-->
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ucakrezervasyon.AnaEkranController" style="-fx-font-family: 'Segoe UI', Arial, sans-serif; -fx-background-color: #F4F7FB;">
+
+    <!-- Üst Menü -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="6" minHeight="64" prefHeight="64" style="-fx-background-color: #101D35; -fx-padding: 0 28 0 32;">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <Group>
+                    <SVGPath content="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" rotate="45" scaleX="1.1" scaleY="1.1" style="-fx-fill: #19B8C7;"/>
+                </Group>
+                <Label text="SkyWay" style="-fx-text-fill: white; -fx-font-size: 22px; -fx-font-weight: bold;"/>
+            </HBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblMenuAktif" text="Uçuş Ara"/>
+            <Button fx:id="btnRezervasyonlarim" text="Rezervasyonlarım" onAction="#rezervasyonlarimaGit"/>
+            <Button fx:id="btnAdmin" text="Admin Paneli" onAction="#adminPanelineGit" visible="false" managed="false"/>
+            <Region minWidth="1" prefWidth="1" maxWidth="1" prefHeight="28" maxHeight="28" style="-fx-background-color: rgba(255,255,255,0.18);">
+                <HBox.margin><Insets left="10" right="10"/></HBox.margin>
+            </Region>
+            <StackPane minWidth="34" minHeight="34" maxWidth="34" maxHeight="34" style="-fx-background-color: #19B8C7; -fx-background-radius: 17;">
+                <Label fx:id="lblBasHarf" text="?" style="-fx-text-fill: white; -fx-font-size: 13px; -fx-font-weight: bold;"/>
+            </StackPane>
+            <Label fx:id="lblKullanici" text="" style="-fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 0 6 0 4;"/>
+            <Button fx:id="btnCikis" text="Çıkış" onAction="#cikisYap"/>
+        </HBox>
+    </top>
+
+    <!-- Orta İçerik -->
+    <center>
+        <ScrollPane fitToWidth="true" hbarPolicy="NEVER" style="-fx-background: #F4F7FB; -fx-background-color: #F4F7FB; -fx-padding: 0; -fx-background-insets: 0;">
+            <StackPane alignment="TOP_CENTER">
+
+                <!-- Üstteki renkli bant -->
+                <Region prefHeight="290" maxHeight="290" StackPane.alignment="TOP_CENTER" style="-fx-background-color: linear-gradient(to bottom right, #101D35, #1C4E80 55%, #19B8C7);"/>
+
+                <VBox maxWidth="1040" style="-fx-padding: 44 40 40 40;">
+
+                    <!-- Başlık -->
+                    <Label text="Gökyüzüne açıl" style="-fx-font-size: 40px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                    <Label text="Türkiye'nin her noktasına en uygun uçuşları saniyeler içinde bul." style="-fx-font-size: 16px; -fx-text-fill: #CFE8F3;">
+                        <VBox.margin><Insets top="4" bottom="28"/></VBox.margin>
+                    </Label>
+
+                    <!-- Arama Kartı -->
+                    <VBox spacing="18" style="-fx-background-color: white; -fx-background-radius: 18; -fx-padding: 28 30 24 30; -fx-effect: dropshadow(three-pass-box, rgba(16,29,53,0.18), 30, 0, 0, 10);">
+                        <Label text="Bir sonraki yolculuğun neresi?" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #101D35;"/>
+
+                        <HBox spacing="12" alignment="BOTTOM_LEFT">
+                            <!-- Kalkış -->
+                            <VBox spacing="7" HBox.hgrow="ALWAYS">
+                                <HBox spacing="6" alignment="CENTER_LEFT">
+                                    <Group><SVGPath content="M2.5 19h19v2h-19v-2zm19.57-9.36c-.21-.8-1.04-1.28-1.84-1.06L14.92 10l-6.9-6.43-1.93.51 4.14 7.17-4.97 1.33-1.97-1.54-1.45.39 2.59 4.49s7.12-1.9 16.57-4.43c.81-.23 1.28-1.05 1.07-1.85z" scaleX="0.7" scaleY="0.7" style="-fx-fill: #68758A;"/></Group>
+                                    <Label text="NEREDEN" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #68758A;"/>
+                                </HBox>
+                                <ComboBox fx:id="cmbKalkis" maxWidth="Infinity" prefHeight="50" promptText="Havalimanı seçin"/>
+                            </VBox>
+
+                            <!-- Kalkış / varış yer değiştir -->
+                            <Button fx:id="btnYerDegistir" onAction="#yerDegistir" minWidth="42" minHeight="42" prefWidth="42" prefHeight="42" maxWidth="42" maxHeight="42">
+                                <graphic>
+                                    <SVGPath content="M6.99 11L3 15l3.99 4v-3H14v-2H6.99v-3zM21 9l-3.99-4v3H10v2h7.01v3L21 9z" style="-fx-fill: #1C4E80;"/>
+                                </graphic>
+                                <tooltip><Tooltip text="Kalkış ve varışı yer değiştir"/></tooltip>
+                                <HBox.margin><Insets bottom="4"/></HBox.margin>
+                            </Button>
+
+                            <!-- Varış -->
+                            <VBox spacing="7" HBox.hgrow="ALWAYS">
+                                <HBox spacing="6" alignment="CENTER_LEFT">
+                                    <Group><SVGPath content="M2.5 19h19v2h-19v-2zm7.18-5.73l4.35 1.16 5.31 1.42c.8.21 1.62-.26 1.84-1.06.21-.8-.26-1.62-1.06-1.84l-5.31-1.42-2.76-9.02L10.12 2v8.28L5.15 8.95l-.93-2.32-1.45-.39v5.17l1.6.43 5.31 1.43z" scaleX="0.7" scaleY="0.7" style="-fx-fill: #68758A;"/></Group>
+                                    <Label text="NEREYE" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #68758A;"/>
+                                </HBox>
+                                <ComboBox fx:id="cmbVaris" maxWidth="Infinity" prefHeight="50" promptText="Havalimanı seçin"/>
+                            </VBox>
+
+                            <!-- Tarih -->
+                            <VBox spacing="7" HBox.hgrow="ALWAYS">
+                                <HBox spacing="6" alignment="CENTER_LEFT">
+                                    <Group><SVGPath content="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V9h14v11z" scaleX="0.7" scaleY="0.7" style="-fx-fill: #68758A;"/></Group>
+                                    <Label text="GİDİŞ TARİHİ" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #68758A;"/>
+                                </HBox>
+                                <DatePicker fx:id="dpTarih" maxWidth="Infinity" prefHeight="50" promptText="Tarih seçin"/>
+                            </VBox>
+
+                            <!-- Arama Butonu -->
+                            <Button fx:id="btnAra" text="Uçuş Ara" minWidth="150" prefHeight="50" onAction="#ucusAraTiklandi"/>
+                        </HBox>
+
+                        <!-- Form içi hata mesajı (başta gizli) -->
+                        <Label fx:id="lblHata" visible="false" managed="false" wrapText="true" maxWidth="Infinity" style="-fx-font-size: 13px; -fx-text-fill: #B83737; -fx-background-color: #FDECEC; -fx-background-radius: 8; -fx-padding: 10 12;"/>
+
+                        <!-- Takvim açıklaması -->
+                        <HBox spacing="22" alignment="CENTER_LEFT">
+                            <HBox spacing="7" alignment="CENTER_LEFT">
+                                <Region minWidth="10" minHeight="10" maxWidth="10" maxHeight="10" style="-fx-background-color: #248A60; -fx-background-radius: 5;"/>
+                                <Label text="Takvimde yeşil günlerde seçtiğin rotada uçuş var" style="-fx-font-size: 13px; -fx-text-fill: #68758A;"/>
+                            </HBox>
+                            <HBox spacing="7" alignment="CENTER_LEFT">
+                                <Region minWidth="10" minHeight="10" maxWidth="10" maxHeight="10" style="-fx-background-color: #CBD5E1; -fx-background-radius: 5;"/>
+                                <Label text="Tarih seçmezsen tüm tarihlerdeki uçuşlar listelenir" style="-fx-font-size: 13px; -fx-text-fill: #68758A;"/>
+                            </HBox>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Popüler Rotalar -->
+                    <VBox spacing="2">
+                        <VBox.margin><Insets top="34" bottom="14"/></VBox.margin>
+                        <Label text="Popüler Rotalar" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #101D35;"/>
+                        <Label text="Bir rotaya tıkla, arama formu otomatik dolsun." style="-fx-font-size: 13px; -fx-text-fill: #68758A;"/>
+                    </VBox>
+                    <HBox fx:id="kutuPopulerRotalar" spacing="16"/>
+                </VBox>
+            </StackPane>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

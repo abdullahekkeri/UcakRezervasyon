@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import com.example.ucakrezervasyon.UstMenu?>
+<?import com.example.ucakrezervasyon.AdimCubugu?>
+
+<!--
+    Yolcu Bilgileri ekranı. Solda form, sağda her zaman görünen rezervasyon özeti.
+    Giriş alanlarının stilleri ve odak efektleri YolcuController.initialize() içinde Tema ile verilir.
+-->
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ucakrezervasyon.YolcuController" style="-fx-font-family: 'Segoe UI', Arial, sans-serif; -fx-background-color: #F4F7FB;">
+    <top>
+        <VBox>
+            <UstMenu aktif="ara"/>
+            <HBox style="-fx-padding: 16 40 16 40; -fx-background-color: linear-gradient(to right, #101D35, #1C4E80 60%, #19B8C7);">
+                <AdimCubugu aktif="3"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <HBox spacing="22" style="-fx-padding: 20 28 20 28;">
+
+            <!-- SOL: Form -->
+            <ScrollPane HBox.hgrow="ALWAYS" fitToWidth="true" hbarPolicy="NEVER" style="-fx-background: transparent; -fx-background-color: transparent; -fx-padding: 0; -fx-background-insets: 0;">
+                <VBox spacing="22" style="-fx-background-color: white; -fx-background-radius: 16; -fx-padding: 26 28 28 28; -fx-effect: dropshadow(three-pass-box, rgba(16,29,53,0.08), 16, 0, 0, 5);">
+                    <VBox spacing="3">
+                        <Label text="Yolcu ve İletişim Bilgileri" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #101D35;"/>
+                        <Label text="Bilgiler hesabınızdan dolduruldu; başka biri için alıyorsanız değiştirebilirsiniz." wrapText="true" style="-fx-font-size: 13px; -fx-text-fill: #68758A;"/>
+                    </VBox>
+
+                    <!-- Yolcu -->
+                    <VBox spacing="12">
+                        <Label text="YOLCU" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #94A3B8;"/>
+                        <GridPane hgap="14" vgap="12">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="50"/>
+                                <ColumnConstraints percentWidth="50"/>
+                            </columnConstraints>
+                            <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                <Label text="AD" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #68758A;"/>
+                                <TextField fx:id="txtAd"/>
+                            </VBox>
+                            <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                <Label text="SOYAD" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #68758A;"/>
+                                <TextField fx:id="txtSoyad"/>
+                            </VBox>
+                            <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="1">
+                                <Label text="T.C. KİMLİK NO" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #68758A;"/>
+                                <TextField fx:id="txtKimlik"/>
+                            </VBox>
+                        </GridPane>
+                    </VBox>
+
+                    <Region minHeight="1" prefHeight="1" maxHeight="1" style="-fx-background-color: #E2E8F0;"/>
+
+                    <!-- İletişim -->
+                    <VBox spacing="12">
+                        <Label text="İLETİŞİM" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #94A3B8;"/>
+                        <GridPane hgap="14" vgap="12">
+                            <columnConstraints>
+                                <ColumnConstraints percentWidth="50"/>
+                                <ColumnConstraints percentWidth="50"/>
+                            </columnConstraints>
+                            <VBox spacing="6" GridPane.columnIndex="0" GridPane.rowIndex="0">
+                                <Label text="E-POSTA" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #68758A;"/>
+                                <TextField fx:id="txtEposta"/>
+                            </VBox>
+                            <VBox spacing="6" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                                <Label text="TELEFON" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #68758A;"/>
+                                <TextField fx:id="txtTelefon"/>
+                            </VBox>
+                        </GridPane>
+                    </VBox>
+
+                    <Region minHeight="1" prefHeight="1" maxHeight="1" style="-fx-background-color: #E2E8F0;"/>
+
+                    <!-- Bagaj -->
+                    <VBox spacing="12">
+                        <Label text="BAGAJ" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #94A3B8;"/>
+                        <HBox spacing="14" alignment="CENTER_LEFT">
+                            <ComboBox fx:id="cmbBagaj" promptText="Bagajınızı seçiniz" prefWidth="260" prefHeight="44"/>
+                            <Label text="15 kg ücretsizdir. Ek bagaj ücreti toplam tutara eklenir." wrapText="true" style="-fx-font-size: 12px; -fx-text-fill: #68758A;"/>
+                        </HBox>
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+
+            <!-- SAĞ: Rezervasyon özeti -->
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" minWidth="320" prefWidth="320" maxWidth="320" style="-fx-background: transparent; -fx-background-color: transparent; -fx-padding: 0; -fx-background-insets: 0;">
+                <VBox spacing="16" style="-fx-background-color: white; -fx-background-radius: 16; -fx-padding: 22; -fx-effect: dropshadow(three-pass-box, rgba(16,29,53,0.08), 16, 0, 0, 5);">
+                    <Label text="Rezervasyon Özeti" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #101D35;"/>
+
+                    <VBox spacing="4" style="-fx-background-color: #F4F7FB; -fx-background-radius: 12; -fx-padding: 14 16 14 16;">
+                        <Label fx:id="lblOzetRota" text="-" style="-fx-font-size: 17px; -fx-font-weight: bold; -fx-text-fill: #101D35;"/>
+                        <Label fx:id="lblOzetUcus" text="-" style="-fx-font-size: 13px; -fx-text-fill: #68758A;"/>
+                    </VBox>
+
+                    <GridPane hgap="10" vgap="8">
+                        <columnConstraints>
+                            <ColumnConstraints hgrow="ALWAYS"/>
+                            <ColumnConstraints halignment="RIGHT"/>
+                        </columnConstraints>
+                        <Label text="Koltuk" GridPane.rowIndex="0" style="-fx-font-size: 13px; -fx-text-fill: #68758A;"/>
+                        <Label fx:id="lblOzetKoltuk" text="-" GridPane.rowIndex="0" GridPane.columnIndex="1" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #101D35;"/>
+                        <Label text="Yolcu cinsiyeti" GridPane.rowIndex="1" style="-fx-font-size: 13px; -fx-text-fill: #68758A;"/>
+                        <Label fx:id="lblOzetCinsiyet" text="-" GridPane.rowIndex="1" GridPane.columnIndex="1" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #101D35;"/>
+                        <Label text="Bilet ücreti" GridPane.rowIndex="2" style="-fx-font-size: 13px; -fx-text-fill: #68758A;"/>
+                        <Label fx:id="lblOzetBilet" text="-" GridPane.rowIndex="2" GridPane.columnIndex="1" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #101D35;"/>
+                        <Label text="Bagaj" GridPane.rowIndex="3" style="-fx-font-size: 13px; -fx-text-fill: #68758A;"/>
+                        <Label fx:id="lblOzetBagaj" text="-" GridPane.rowIndex="3" GridPane.columnIndex="1" style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #101D35;"/>
+                    </GridPane>
+
+                    <Region minHeight="1" prefHeight="1" maxHeight="1" style="-fx-background-color: #E2E8F0;"/>
+
+                    <HBox alignment="CENTER_LEFT">
+                        <Label text="Toplam" style="-fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #101D35;"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Label fx:id="lblUzet" text="-" style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #139AA7;"/>
+                    </HBox>
+
+                    <Label fx:id="lblHata" visible="false" managed="false" wrapText="true" maxWidth="Infinity" style="-fx-font-size: 13px; -fx-text-fill: #B83737; -fx-background-color: #FDECEC; -fx-background-radius: 8; -fx-padding: 10 12;"/>
+
+                    <VBox spacing="10">
+                        <Button fx:id="btnTamamla" text="Ödemeyi Tamamla ve Bilet Kes" maxWidth="Infinity" prefHeight="48" onAction="#rezervasyonTamamla"/>
+                        <Button fx:id="btnIptal" text="İptal Et" maxWidth="Infinity" prefHeight="42" onAction="#anaSayfayaDon"/>
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+        </HBox>
+    </center>
+</BorderPane>

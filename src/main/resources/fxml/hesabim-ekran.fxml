@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.shape.*?>
+<?import com.example.ucakrezervasyon.UstMenu?>
+
+<!--
+    Hesabım ekranı: solda profil kartı, sağda seyahatler tablosu.
+    Tablo hücreleri, durum rozetleri ve buton efektleri HesabimController.initialize() içinde verilir.
+-->
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ucakrezervasyon.HesabimController" style="-fx-font-family: 'Segoe UI', Arial, sans-serif; -fx-background-color: #F4F7FB;">
+    <top>
+        <VBox>
+            <UstMenu aktif="hesabim"/>
+            <VBox spacing="4" style="-fx-padding: 22 40 22 40; -fx-background-color: linear-gradient(to right, #101D35, #1C4E80 60%, #19B8C7);">
+                <Label text="Hesabım" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                <Label text="Profil bilgileriniz ve tüm seyahatleriniz tek yerde." style="-fx-font-size: 14px; -fx-text-fill: #CFE8F3;"/>
+            </VBox>
+        </VBox>
+    </top>
+
+    <center>
+        <HBox spacing="22" style="-fx-padding: 22 28 22 28;">
+
+            <!-- SOL PANEL: Profil Bilgileri -->
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" minWidth="290" prefWidth="290" maxWidth="290" style="-fx-background: transparent; -fx-background-color: transparent; -fx-padding: 0; -fx-background-insets: 0;">
+                <VBox spacing="18" style="-fx-background-color: white; -fx-background-radius: 16; -fx-padding: 24 22 22 22; -fx-effect: dropshadow(three-pass-box, rgba(16,29,53,0.08), 16, 0, 0, 5);">
+                    <VBox spacing="10" alignment="CENTER">
+                        <StackPane minWidth="72" minHeight="72" maxWidth="72" maxHeight="72" style="-fx-background-color: linear-gradient(to bottom right, #19B8C7, #1C4E80); -fx-background-radius: 36;">
+                            <Label fx:id="lblBasHarf" text="?" style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+                        </StackPane>
+                        <Label fx:id="lblAdSoyad" text="Yükleniyor..." wrapText="true" style="-fx-font-size: 19px; -fx-font-weight: bold; -fx-text-fill: #101D35;"/>
+                        <Label fx:id="lblKullaniciAdi" text="" style="-fx-font-size: 13px; -fx-text-fill: #68758A;"/>
+                    </VBox>
+
+                    <!-- Seyahat sayıları -->
+                    <HBox spacing="8">
+                        <VBox alignment="CENTER" spacing="1" HBox.hgrow="ALWAYS" maxWidth="Infinity" style="-fx-background-color: #F4F7FB; -fx-background-radius: 10; -fx-padding: 10 4;">
+                            <Label fx:id="lblToplam" text="0" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #101D35;"/>
+                            <Label text="Toplam" style="-fx-font-size: 11px; -fx-text-fill: #68758A;"/>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="1" HBox.hgrow="ALWAYS" maxWidth="Infinity" style="-fx-background-color: #E7F6EF; -fx-background-radius: 10; -fx-padding: 10 4;">
+                            <Label fx:id="lblAktif" text="0" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #248A60;"/>
+                            <Label text="Aktif" style="-fx-font-size: 11px; -fx-text-fill: #248A60;"/>
+                        </VBox>
+                        <VBox alignment="CENTER" spacing="1" HBox.hgrow="ALWAYS" maxWidth="Infinity" style="-fx-background-color: #FDECEC; -fx-background-radius: 10; -fx-padding: 10 4;">
+                            <Label fx:id="lblIptal" text="0" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #B83737;"/>
+                            <Label text="İptal" style="-fx-font-size: 11px; -fx-text-fill: #B83737;"/>
+                        </VBox>
+                    </HBox>
+
+                    <Region minHeight="1" prefHeight="1" maxHeight="1" style="-fx-background-color: #E2E8F0;"/>
+
+                    <!-- İletişim -->
+                    <VBox spacing="14">
+                        <HBox spacing="12" alignment="CENTER_LEFT">
+                            <StackPane minWidth="34" minHeight="34" maxWidth="34" maxHeight="34" style="-fx-background-color: #E8F8FA; -fx-background-radius: 10;">
+                                <SVGPath content="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" scaleX="0.75" scaleY="0.75" style="-fx-fill: #139AA7;"/>
+                            </StackPane>
+                            <VBox spacing="1">
+                                <Label text="E-POSTA" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #94A3B8;"/>
+                                <Label fx:id="lblEposta" text="Yükleniyor..." wrapText="true" style="-fx-font-size: 14px; -fx-text-fill: #101D35;"/>
+                            </VBox>
+                        </HBox>
+                        <HBox spacing="12" alignment="CENTER_LEFT">
+                            <StackPane minWidth="34" minHeight="34" maxWidth="34" maxHeight="34" style="-fx-background-color: #E8F8FA; -fx-background-radius: 10;">
+                                <SVGPath content="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z" scaleX="0.75" scaleY="0.75" style="-fx-fill: #139AA7;"/>
+                            </StackPane>
+                            <VBox spacing="1">
+                                <Label text="CEP TELEFONU" style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #94A3B8;"/>
+                                <Label fx:id="lblTelefon" text="Yükleniyor..." style="-fx-font-size: 14px; -fx-text-fill: #101D35;"/>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+
+                    <!-- Hesap işlemleri (butonlar HesabimController tarafından eklenir) -->
+                    <VBox fx:id="kutuHesapIslemleri" spacing="10"/>
+                </VBox>
+            </ScrollPane>
+
+            <!-- SAĞ PANEL: Seyahat Tablosu -->
+            <VBox spacing="14" HBox.hgrow="ALWAYS" style="-fx-background-radius: 16; -fx-effect: dropshadow(three-pass-box, rgba(16,29,53,0.08), 16, 0, 0, 5); -fx-padding: 22 24 22 24; -fx-background-color: white;">
+                <VBox spacing="2">
+                    <Label text="Seyahatlerim" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #101D35;"/>
+                    <Label text="Ayrıntılar için bir bilete çift tıklayın; iptal etmek için seçip aşağıdaki butonu kullanın." wrapText="true" style="-fx-font-size: 13px; -fx-text-fill: #68758A;"/>
+                </VBox>
+
+                <TableView fx:id="tableSeyahatler" VBox.vgrow="ALWAYS" fixedCellSize="58">
+                    <columns>
+                        <TableColumn fx:id="colPnr" text="PNR NO"/>
+                        <TableColumn fx:id="colRota" text="GÜZERGAH"/>
+                        <TableColumn fx:id="colTarih" text="TARİH / SAAT"/>
+                        <TableColumn fx:id="colKoltuk" text="KOLTUK"/>
+                        <TableColumn fx:id="colTutar" text="TUTAR"/>
+                        <TableColumn fx:id="colDurum" text="DURUM"/>
+                    </columns>
+                    <placeholder>
+                        <VBox alignment="CENTER" spacing="10">
+                            <Label text="Henüz bir seyahatiniz yok" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #101D35;"/>
+                            <Label text="Uçuş arayıp ilk biletinizi alabilirsiniz." style="-fx-font-size: 13px; -fx-text-fill: #68758A;"/>
+                            <Button fx:id="btnUcusAra" text="Uçuş Ara" prefHeight="42" minWidth="150" onAction="#anaSayfayaDon"/>
+                        </VBox>
+                    </placeholder>
+                </TableView>
+
+                <Label fx:id="lblMesaj" visible="false" managed="false" wrapText="true" maxWidth="Infinity"/>
+
+                <HBox spacing="12" alignment="CENTER_RIGHT">
+                    <Label fx:id="lblSecim" text="Henüz bir bilet seçmediniz" style="-fx-font-size: 13px; -fx-text-fill: #68758A;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button fx:id="btnDetay" text="Bilet Detayı" minHeight="44" prefHeight="44" minWidth="140" onAction="#detayGosterTiklandi"/>
+                    <Button fx:id="btnIptalEt" text="Seçili Bileti İptal Et" minHeight="44" prefHeight="44" minWidth="190" onAction="#biletIptalEt"/>
+                </HBox>
+            </VBox>
+        </HBox>
+    </center>
+</BorderPane>
